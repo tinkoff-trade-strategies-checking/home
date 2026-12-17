@@ -29,6 +29,7 @@ tinkoff/
 |---|---|
 | Claude Code | `claude` — соседние папки подключаются из `.claude/settings.json` после доверия папке |
 | Codex | `codex --add-dir ../documentation --add-dir ../frontend --add-dir ../backend --add-dir ../core --add-dir ../dsl --add-dir ../.github` |
+| Antigravity | `agy --add-dir ../documentation --add-dir ../frontend --add-dir ../backend --add-dir ../core --add-dir ../dsl --add-dir ../.github` |
 | opencode | `opencode` |
 
 Работа над одним репозиторием без кросс-репозиторного контекста — можно запускать агента и прямо в нём: его `AGENTS.md` подгрузится сам.

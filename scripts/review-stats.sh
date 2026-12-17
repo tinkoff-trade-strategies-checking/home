@@ -9,15 +9,16 @@ ORG=tinkoff-trade-strategies-checking
 REPOS="documentation frontend backend core dsl .github home"
 DAYS=${1:-30}
 SIZE_LIMIT=400
-EXCLUDE_RE='(^|/)(tests?|e2e|__tests__|testdata|fixtures?|__fixtures__|mocks?|__mocks__|stubs?|generated|gen|__generated__)/|(\.spec|\.test|_test|Test|Tests|\.mock|\.stub|\.fixture|_mock|_stub)\.[^/]+$|\.(pb|grpc\.pb|generated|gen)\.|(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|gradle\.lockfile)$|\.lock$'
-SINCE=$(date -u -d "-$DAYS days" +%Y-%m-%d 2>/dev/null || python -c "import datetime;print((datetime.date.today()-datetime.timedelta(days=$DAYS)).isoformat())")
+EXCLUDE_RE='(^|/)(tests?|e2e|__tests__|testdata|fixtures?|__fixtures__|mocks?|__mocks__|stubs?|generated|gen|__generated__|src/test)/|(\.spec|\.test|_test|Test|Tests|\.mock|\.stub|\.fixture|_mock|_stub)\.[^/]+$|\.(pb|grpc\.pb|generated|gen)\.|(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|gradle\.lockfile)$|\.(lock|md)$'
+if python3 -c 'import sys' >/dev/null 2>&1; then PY=python3; else PY=python; fi
+SINCE=$(date -u -d "-$DAYS days" +%Y-%m-%d 2>/dev/null || "$PY" -c "import datetime;print((datetime.date.today()-datetime.timedelta(days=$DAYS)).isoformat())")
 
 printf '%-14s %7s %10s %7s %14s %14s %12s\n' "репозиторий" "влито" "отклонено" "откаты" "проверено:нет" "без отметки" ">${SIZE_LIMIT} строк"
 total_merged=0
 total_oversized=0
 for r in $REPOS; do
   merged_json=$(gh pr list -R "$ORG/$r" --state merged --search "merged:>=$SINCE" --limit 500 --json number,title,body,files 2>/dev/null || echo '[]')
-  stats=$(printf '%s' "$merged_json" | python -c "
+  stats=$(printf '%s' "$merged_json" | "$PY" -c "
 import json, re, sys
 limit = int(sys.argv[1])
 excl = re.compile(sys.argv[2])

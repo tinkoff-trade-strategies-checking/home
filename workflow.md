@@ -2,7 +2,7 @@
 
 Правила для людей и ИИ-агентов. Цель — чтобы каждая сессия продолжала работу предыдущей, а не начинала её заново.
 
-Файлы `requirements.md`, `decisions.md`, `invariants.md`, `status.md`, `use-cases.md`, `diagrams/` ниже — в репозитории `documentation` (локально `../documentation/`).
+Файлы `requirements.md`, `decisions.md`, `invariants.md`, `architecture.md`, `dsl.md`, `status.md`, `use-cases.md`, `diagrams/` ниже — в репозитории `documentation` (локально `../documentation/`).
 
 ## Где что живёт
 
@@ -71,7 +71,7 @@ gh issue view <N> -R tinkoff-trade-strategies-checking/<repo> --comments
 - Сообщение коммита: первая строка — что сделано, по-русски, без префиксов Conventional Commits (`feat:`, `fix:` и т. п.), до 72 символов; при необходимости — пустая строка и пояснение.
 - Первый коммит в пустой репозиторий — напрямую в `main` (ruleset пропускает создание ветки), всё дальнейшее — только через PR.
 - Ветка — `<тип>/<N>`, где `N` — номер issue в этом репозитории, тип — `feat` (новое), `fix` (исправление), `docs` (документы), `chore` (CI, зависимости, настройки, рефакторинг, тесты). Одна issue — одна ветка — один PR; задачу, которую надо делать параллельно, делить на sub-issues. Пример: `feat/42`.
-- `main` защищён во всех репозиториях (ruleset `main`): только через PR, без force-push и удаления, обязательного одобрения нет — агенты вливают PR сами после зелёного CI; где CI есть, его проверки обязательны после режима наблюдения: сейчас `core` — `build-test`, `docker-image`, `style`, `invariants`, `frontend` — `check`, `e2e`, `invariants`, `dsl` — `build-test`, `style`, `backend` — `build-test`, `format`, `invariants`, `proto-sync`, `openapi`, `e2e` (проверка размера PR из общего workflow в `.github` — необязательная, в режиме наблюдения). Добавили CI в репозиторий — добавь его проверки в ruleset (Settings → Rules).
+- `main` защищён во всех репозиториях (ruleset `main`): только через PR, без force-push и удаления, обязательного одобрения нет — агенты вливают PR сами после зелёного CI; где CI есть, его проверки обязательны после режима наблюдения: сейчас в `ci.yml` обязательны `core` — `build-test`, `docker-image`, `style`, `invariants`, `frontend` — `check`, `e2e`, `invariants`, `dsl` — `build-test`, `style`, `backend` — `build-test`, `format`, `invariants`, `proto-sync`, `openapi`, `e2e`; отдельные workflow (`deploy-smoke` в `backend`, `e2e-real` во `frontend`, `invariants` в `documentation`) и проверка размера PR из общего workflow в `.github` — необязательные (режим наблюдения). Добавили CI в репозиторий — добавь его проверки в ruleset (Settings → Rules).
 - Слияние — только squash (merge commit и rebase выключены): заголовок итогового коммита = заголовок PR, тело = описание PR. Поэтому заголовок PR пишется по правилу коммитов выше. Ветка удаляется после слияния автоматически.
 - Вливать командой `gh pr merge --squash --auto`: PR вольётся сам, когда обязательные проверки пройдут, — агенту не нужно ждать CI. Если GitHub отвечает «clean status» (обязательных проверок нет и PR уже готов), вливать без `--auto`: `gh pr merge --squash`.
 - Шаблоны issue и PR — общие для организации, в репозитории `.github` (`../.github`); в отдельных репозиториях своих шаблонов не заводим.
@@ -140,7 +140,7 @@ gh issue view <N> -R tinkoff-trade-strategies-checking/<repo> --comments
 - после `pr-review` нет нерешённых «Важно»;
 - инварианты не нарушены, а затронутые покрыты тестами;
 - документы соответствуют коду;
-- PR одобрен человеком и влит, issue закрыт.
+- PR влит (правки правил ревью в `home/review/checklist.md` — с одобрения человека), issue закрыт.
 
 ## Чего не делать
 - Не переписывать работающий код без задачи на это: рефакторинг — отдельная issue с причиной.

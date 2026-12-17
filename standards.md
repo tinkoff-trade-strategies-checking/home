@@ -48,5 +48,5 @@
 | Репозиторий | Где |
 |---|---|
 | `frontend` | `frontend/AGENTS.md`, раздел «Стандарты»; конфиги ESLint и Prettier |
-| `backend` | `backend/AGENTS.md`, раздел «Стандарты» — после каркаса (`backend#1`) |
+| `backend` | `backend/AGENTS.md`, раздел «Стандарты» |
 | `core`, `dsl` | раздел «Стиль C++» выше; `.clang-format`, `.clang-tidy` в репозитории |
